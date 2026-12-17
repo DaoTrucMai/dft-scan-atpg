@@ -1,0 +1,282 @@
+$date
+	Wed Dec 16 22:12:18 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_s27 $end
+$var wire 1 ! G17 $end
+$var reg 1 " CK $end
+$var reg 1 # G0 $end
+$var reg 1 $ G1 $end
+$var reg 1 % G2 $end
+$var reg 1 & G3 $end
+$var reg 1 ' reset $end
+$var reg 4 ( vec [3:0] $end
+$var integer 32 ) i [31:0] $end
+$scope module dut $end
+$var wire 1 " CK $end
+$var wire 1 # G0 $end
+$var wire 1 $ G1 $end
+$var wire 1 * G10 $end
+$var wire 1 + G11 $end
+$var wire 1 , G12 $end
+$var wire 1 - G13 $end
+$var wire 1 . G14 $end
+$var wire 1 / G15 $end
+$var wire 1 0 G16 $end
+$var wire 1 ! G17 $end
+$var wire 1 % G2 $end
+$var wire 1 & G3 $end
+$var wire 1 1 G8 $end
+$var wire 1 2 G9 $end
+$var wire 1 3 GND $end
+$var wire 1 4 VDD $end
+$var wire 1 ' reset $end
+$var wire 1 5 G7 $end
+$var wire 1 6 G6 $end
+$var wire 1 7 G5 $end
+$scope module DFF_0 $end
+$var wire 1 " CK $end
+$var wire 1 * D $end
+$var wire 1 ' reset $end
+$var reg 1 7 Q $end
+$upscope $end
+$scope module DFF_1 $end
+$var wire 1 " CK $end
+$var wire 1 + D $end
+$var wire 1 ' reset $end
+$var reg 1 6 Q $end
+$upscope $end
+$scope module DFF_2 $end
+$var wire 1 " CK $end
+$var wire 1 - D $end
+$var wire 1 ' reset $end
+$var reg 1 5 Q $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+07
+06
+05
+14
+03
+12
+01
+00
+1/
+1.
+0-
+1,
+0+
+0*
+bx )
+bx (
+1'
+0&
+0%
+0$
+0#
+0"
+1!
+$end
+#5000
+1"
+#10000
+0"
+#15000
+1"
+#20000
+b0 )
+0'
+0"
+#25000
+1"
+#30000
+b0 (
+0"
+#35000
+1"
+#36000
+b1 )
+#40000
+0!
+1+
+02
+10
+1&
+b1 (
+0"
+#45000
+11
+16
+1"
+#46000
+b10 )
+#50000
+1%
+0&
+b10 (
+0"
+#55000
+1"
+#56000
+b11 )
+#60000
+1&
+b11 (
+0"
+#65000
+1"
+#66000
+b100 )
+#70000
+1-
+0,
+1$
+0%
+0&
+b100 (
+0"
+#75000
+15
+1"
+#76000
+b101 )
+#80000
+1&
+b101 (
+0"
+#85000
+1"
+#86000
+b110 )
+#90000
+0-
+1%
+0&
+b110 (
+0"
+#95000
+05
+1"
+#96000
+b111 )
+#100000
+1&
+b111 (
+0"
+#105000
+1"
+#106000
+b1000 )
+#110000
+1*
+1!
+0+
+12
+00
+01
+0.
+1,
+0-
+1#
+0$
+0%
+0&
+b1000 (
+0"
+#115000
+17
+06
+1"
+#116000
+b1001 )
+#120000
+02
+10
+1&
+b1001 (
+0"
+#125000
+1"
+#126000
+b1010 )
+#130000
+12
+00
+1%
+0&
+b1010 (
+0"
+#135000
+1"
+#136000
+b1011 )
+#140000
+02
+10
+1&
+b1011 (
+0"
+#145000
+1"
+#146000
+b1100 )
+#150000
+1-
+0/
+12
+0,
+00
+1$
+0%
+0&
+b1100 (
+0"
+#155000
+15
+1"
+#156000
+b1101 )
+#160000
+10
+1&
+b1101 (
+0"
+#165000
+1"
+#166000
+b1110 )
+#170000
+0-
+00
+1%
+0&
+b1110 (
+0"
+#175000
+05
+1"
+#176000
+b1111 )
+#180000
+10
+1&
+b1111 (
+0"
+#185000
+1"
+#186000
+b10000 )
+#190000
+0"

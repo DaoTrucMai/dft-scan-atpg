@@ -1,0 +1,19 @@
+# ---- doc RTL ----
+read_verilog rtl/s27.v
+hierarchy -check -top s27
+
+# ---- synthesis chung, flatten de map duoc 3 DFF ----
+synth -top s27 -flatten
+
+# ---- map flip-flop sang cell that trong thu vien ----
+dfflibmap -liberty tech/NangateOpenCellLibrary_typical.lib
+
+# ---- map logic to hop sang cell that ----
+abc -liberty tech/NangateOpenCellLibrary_typical.lib
+opt_clean
+
+# ---- xuat netlist gate-level ----
+write_verilog -noattr netlist/s27_synth.v
+
+# ---- thong ke ----
+stat -liberty tech/NangateOpenCellLibrary_typical.lib
