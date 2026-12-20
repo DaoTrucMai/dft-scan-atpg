@@ -1,3 +1,6 @@
 *.vvp
 *.vcd
 __pycache__/
+*.vcd
+*.vvp
+__pycache__/

@@ -159,6 +159,54 @@ class _Parser(object):
         return self.values[pin]
 
 
+def compile_function(function):
+    """Turn a function string into a callable, once.
+
+    evaluate() re-tokenises and re-parses on every call. A fault simulation
+    makes millions of calls - s344 alone is 186 faults times hundreds of
+    patterns times 62 cells - so the parsing cost dominates everything else.
+
+    Parsing once into a tree of closures moves that work out of the inner
+    loop. The returned callable takes a {pin: 0/1} dict and returns 0 or 1.
+    """
+    tokens = tokenise(function)
+    cursor = [0]
+
+    def build():
+        token = tokens[cursor[0]]
+
+        if token == "!":
+            cursor[0] += 1
+            inner = build()
+            return lambda v: 1 - inner(v)
+
+        if token == "(":
+            cursor[0] += 1
+            left = build()
+            if tokens[cursor[0]] == ")":        # plain grouping
+                cursor[0] += 1
+                return left
+            op = tokens[cursor[0]]
+            cursor[0] += 1
+            right = build()
+            cursor[0] += 1                      # closing bracket
+            if op == "&":
+                return lambda v: left(v) & right(v)
+            if op == "|":
+                return lambda v: left(v) | right(v)
+            if op == "^":
+                return lambda v: left(v) ^ right(v)
+            raise ValueError("unknown operator %r" % op)
+
+        cursor[0] += 1
+        return lambda v, pin=token: v[pin]
+
+    tree = build()
+    if cursor[0] != len(tokens):
+        raise ValueError("trailing tokens in %r" % function)
+    return tree
+
+
 def evaluate(function, values):
     """Evaluate a Liberty function string. values maps pin name -> 0/1."""
     parser = _Parser(tokenise(function), values)
